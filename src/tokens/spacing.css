@@ -1,0 +1,79 @@
+/* Auto-generated from Figma file 4KU6pBQi5NMtAsciEC6xCp (node 40057309:506).
+   '/' → '-'. Dimensional + typography primitives.
+   Sourced 2026-06-03 via Figma MCP get_variable_defs. */
+
+:root {
+  /* ─── Primitive · Space ─── */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+
+  /* ─── Primitive · Radius ─── */
+  --radius-0: 0;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-circle: 999px;
+
+  /* ─── Primitive · Icon size ─── */
+  --icon-size-xxsmall: 12px;
+  --icon-size-xsmall: 16px;
+  --icon-size-small: 20px;
+  --icon-size-medium: 24px;
+  --icon-size-large: 32px;
+  --icon-size-xlarge: 48px;
+  --icon-size-xxlarge: 56px;
+
+  /* ─── Primitive · Shadow geometry (consumed by composite shadows in colors.css) ─── */
+  --blur-2: 2px;
+  --blur-4: 4px;
+  --blur-8: 8px;
+  --blur-12: 12px;
+  --x-0: 0;
+  --y-0: 0;
+  --y-2: 2px;
+  --y-4: 4px;
+  --y-8: 8px;
+
+  /* ─── Primitive · Typography — family ─── */
+  --font-family-pretendard: "Pretendard", system-ui, -apple-system, sans-serif;
+
+  /* ─── Primitive · Typography — size ─── */
+  --font-size-10: 10px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-17: 17px; /* used by label1/large composite */
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-40: 40px;
+  /* Aliases from Figma */
+  --font-size-xxl: var(--font-size-24); /* Font/Size/XXL */
+  --text-display-large: var(--font-size-40); /* text/display/large */
+
+  /* ─── Primitive · Typography — weight & letter-spacing ─── */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-letter-spacing-base: 0;
+}

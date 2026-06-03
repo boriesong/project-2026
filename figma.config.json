@@ -1,0 +1,13 @@
+{
+  "codeConnect": {
+    "parser": "react",
+    "include": ["src/components/ui/**/*.tsx"],
+    "exclude": [
+      "node_modules/**",
+      "dist/**",
+      "storybook-static/**",
+      "**/*.stories.tsx",
+      "**/*.test.tsx"
+    ]
+  }
+}

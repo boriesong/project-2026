@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "./tokens/index.css";
+
+@theme inline {
+  /* ─── Color · Background ─── */
+  --color-background-default: var(--background-default);
+  --color-background-primary: var(--background-primary);
+
+  /* ─── Color · Surface ─── */
+  --color-surface-primary-01: var(--surface-primary-01);
+  --color-surface-primary-02: var(--surface-primary-02);
+  --color-surface-primary-03: var(--surface-primary-03);
+  --color-surface-primary-04: var(--surface-primary-04);
+  --color-surface-on-white-inverse: var(--surface-on-white-inverse);
+
+  /* ─── Color · Text ─── */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary-01: var(--text-secondary-01);
+  --color-text-secondary-02: var(--text-secondary-02);
+  --color-text-secondary-03: var(--text-secondary-03);
+  --color-text-secondary-04: var(--text-secondary-04);
+  --color-text-tertiary-01: var(--text-tertiary-01);
+  --color-text-tertiary-02: var(--text-tertiary-02);
+  --color-text-tertiary-03: var(--text-tertiary-03);
+  --color-text-tertiary-04: var(--text-tertiary-04);
+  --color-text-disabled-01: var(--text-disabled-01);
+  --color-text-disabled-02: var(--text-disabled-02);
+  --color-text-disabled-03: var(--text-disabled-03);
+  --color-text-disabled-04: var(--text-disabled-04);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-feedback-critical-01: var(--text-feedback-critical-01);
+
+  /* ─── Color · Icon ─── */
+  --color-icon-primary: var(--icon-primary);
+  --color-icon-secondary-01: var(--icon-secondary-01);
+  --color-icon-secondary-02: var(--icon-secondary-02);
+  --color-icon-secondary-03: var(--icon-secondary-03);
+  --color-icon-secondary-04: var(--icon-secondary-04);
+  --color-icon-tertiary-04: var(--icon-tertiary-04);
+
+  /* ─── Color · Fill ─── */
+  --color-fill-primary: var(--fill-primary);
+  --color-fill-primary-hover: var(--fill-primary-hover);
+  --color-fill-primary-pressed: var(--fill-primary-pressed);
+  --color-fill-tertiary: var(--fill-tertiary);
+  --color-fill-secondary-01: var(--fill-secondary-01);
+  --color-fill-secondary-hover-01: var(--fill-secondary-hover-01);
+  --color-fill-secondary-pressed-01: var(--fill-secondary-pressed-01);
+  --color-fill-tertiary-hover-01: var(--fill-tertiary-hover-01);
+  --color-fill-tertiary-pressed-01: var(--fill-tertiary-pressed-01);
+  --color-fill-disabled-01: var(--fill-disabled-01);
+
+  /* ─── Color · Border ─── */
+  --color-border-primary-01: var(--border-primary-01);
+  --color-border-primary-hover-01: var(--border-primary-hover-01);
+  --color-border-primary-pressed: var(--border-primary-pressed);
+  --color-border-primary-focused: var(--border-primary-focused);
+  --color-border-secondary-01: var(--border-secondary-01);
+  --color-border-secondary-02: var(--border-secondary-02);
+  --color-border-tertiary-01: var(--border-tertiary-01);
+  --color-border-subtle-01: var(--border-subtle-01);
+  --color-border-disabled-01: var(--border-disabled-01);
+  --color-border-inverse: var(--border-inverse);
+  --color-border-feedback-critical: var(--border-feedback-critical);
+
+  /* ─── Color · Elevation level ─── */
+  --color-elevation-level-0: var(--elevation-level-0);
+  --color-elevation-level-1: var(--elevation-level-1);
+  --color-elevation-level-2: var(--elevation-level-2);
+  --color-elevation-level-3: var(--elevation-level-3);
+  --color-elevation-level-4: var(--elevation-level-4);
+
+  /* ─── Color · Chip (component-level) ─── */
+  --color-chip-fill-inactive-default: var(--chip-fill-inactive-default);
+  --color-chip-fill-inactive-pressed: var(--chip-fill-inactive-pressed);
+
+  /* ─── Color · Brand entrypoint ─── */
+  --color-primary-primary: var(--primary-primary);
+
+  /* ─── Font family ─── */
+  --font-sans: var(--font-family-pretendard);
+
+  /* ─── Font size (Tailwind keys remapped to Figma sizes) ─── */
+  --text-xs: var(--font-size-12);
+  --text-sm: var(--font-size-14);
+  --text-base: var(--font-size-16);
+  --text-lg: var(--font-size-18);
+  --text-xl: var(--font-size-20);
+  --text-2xl: var(--font-size-24);
+  --text-4xl: var(--font-size-40);
+
+  /* ─── Font weight ─── */
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-bold: var(--font-weight-bold);
+
+  /* ─── Shadow ─── */
+  --shadow-elevation-1: var(--elevation-shadow-1);
+  --shadow-elevation-2: var(--elevation-shadow-2);
+  --shadow-elevation-3: var(--elevation-shadow-3);
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Composite typography utilities (Tailwind v4 @utility)
+ * Figma 합성 토큰을 5축(family/size/weight/line-height/letter-spacing)
+ * 단위 클래스로 노출. Tailwind 의 모든 variant(`hover:`, `md:`, …) 동작.
+ * `label4/xsmall` 은 Figma 의 `lineHeight: 100` 비정상값 미해결 → 보류.
+ * ───────────────────────────────────────────────────────────── */
+
+@utility caption-medium {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility label3-small {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility label3-small-semibold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body3-small {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body3-reading-small {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.58;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility label1-large {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility display2-large {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-40);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+@utility title1-large {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+}
+
+@utility title2-medium {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body1-large {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body3-small-bold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+/* label4/xsmall — Figma 원본의 `lineHeight: 100` 은 100% 로 해석 → line-height: 1.
+ * docs/design-tokens.md 의 "미반영 토큰" 항목에서 이 결정과 함께 해제됨. */
+@utility label4-xsmall {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--font-letter-spacing-base);
+}

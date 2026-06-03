@@ -1,0 +1,17 @@
+{
+  "_설명": "Figma Code Connect 매핑. Claude Code에서 get_code_connect_suggestions 실행 후 자동 생성됨.",
+  "mappings": {
+    "40057217:79211": {
+      "component": "BottomNavigationItem",
+      "source": "src/components/ui/BottomNavigation/BottomNavigationItem.tsx"
+    },
+    "40057217:79325": {
+      "component": "BottomNavigation",
+      "source": "src/components/ui/BottomNavigation/BottomNavigation.tsx"
+    },
+    "40057217:80914": {
+      "component": "BottomCombi",
+      "source": "src/components/ui/BottomNavigation/BottomCombi.tsx"
+    }
+  }
+}

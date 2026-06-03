@@ -1,0 +1,237 @@
+/* Auto-generated from Figma file 4KU6pBQi5NMtAsciEC6xCp (node 40057309:506).
+   '/' → '-', semantic → primitive via var().
+   Sourced 2026-06-03 via Figma MCP get_variable_defs. */
+
+:root {
+  /* ─── Primitive · Static ─── */
+  --static-white: #ffffff;
+  --static-black: #131415;
+
+  /* ─── Primitive · Gray ─── */
+  --gray-25: #f8f9fa;
+  --gray-50: #f3f4f6;
+  --gray-75: #eeeff2;
+  --gray-100: #e9eaee;
+  --gray-150: #d5d8dd;
+  --gray-200: #c7cad1;
+  --gray-250: #b9bdc5;
+  --gray-300: #adb1b9;
+  --gray-350: #9fa4ad;
+  --gray-400: #8b8f97;
+  --gray-450: #7a7e86;
+  --gray-500: #6f737b;
+  --gray-550: #61646b;
+  --gray-600: #55585d;
+  --gray-650: #4a4c50;
+  --gray-700: #3d3f43;
+  --gray-750: #313235;
+  --gray-800: #232425;
+  --gray-850: #1e1f20;
+  --gray-900: #191a1b;
+
+  /* graphic/gray/* — Figma alias of gray/* (identical values, preserved for name compatibility) */
+  --graphic-gray-25: var(--gray-25);
+  --graphic-gray-50: var(--gray-50);
+  --graphic-gray-75: var(--gray-75);
+  --graphic-gray-100: var(--gray-100);
+  --graphic-gray-150: var(--gray-150);
+  --graphic-gray-200: var(--gray-200);
+  --graphic-gray-250: var(--gray-250);
+  --graphic-gray-300: var(--gray-300);
+  --graphic-gray-350: var(--gray-350);
+  --graphic-gray-400: var(--gray-400);
+  --graphic-gray-450: var(--gray-450);
+  --graphic-gray-500: var(--gray-500);
+  --graphic-gray-550: var(--gray-550);
+  --graphic-gray-600: var(--gray-600);
+  --graphic-gray-650: var(--gray-650);
+  --graphic-gray-700: var(--gray-700);
+  --graphic-gray-750: var(--gray-750);
+  --graphic-gray-800: var(--gray-800);
+  --graphic-gray-850: var(--gray-850);
+  --graphic-gray-900: var(--gray-900);
+
+  /* ─── Primitive · Red ─── */
+  --red-100: #fce9e9;
+  --red-150: #fadbdc;
+  --red-200: #f2a6a9;
+  --red-300: #ec797d;
+  --red-400: #e54d53;
+  --red-500: #e0282f;
+  --red-600: #bb1b21;
+  --red-700: #8a1418;
+  --red-800: #3e090b;
+
+  /* ─── Primitive · Teal ─── */
+  --teal-100: #e1f5f5;
+  --teal-150: #cdeeee;
+  --teal-200: #a9e5e1;
+  --teal-300: #4cc8c3;
+  --teal-400: #00a39b;
+  --teal-500: #007f7f;
+  --teal-600: #005e66;
+  --teal-700: #00484e;
+  --teal-800: #002629;
+
+  /* ─── Primitive · Purple ─── */
+  --purple-100: #f0ecff;
+  --purple-150: #e4ddff;
+  --purple-200: #d8ceff;
+  --purple-300: #c0afff;
+  --purple-400: #a289ff;
+  --purple-500: #6941ff;
+  --purple-600: #5635d1;
+  --purple-700: #442aa6;
+  --purple-800: #352180;
+
+  /* ─── Primitive · Blue ─── */
+  --blue-100: #e7f3ff;
+  --blue-150: #d5eaff;
+  --blue-200: #c2e1ff;
+  --blue-300: #9cceff;
+  --blue-400: #6db6ff;
+  --blue-500: #148aff;
+  --blue-600: #1071d1;
+  --blue-700: #0d5aa6;
+  --blue-800: #0a4580;
+
+  /* ─── Primitive · Green ─── */
+  --green-100: #e5f5ef;
+  --green-150: #d1ede2;
+  --green-200: #bde4d5;
+  --green-300: #94d4bb;
+  --green-400: #61c09b;
+  --green-500: #00995e;
+  --green-600: #007d4d;
+  --green-700: #00633d;
+  --green-800: #004d2f;
+
+  /* ─── Primitive · Brand MYK ─── */
+  --brand-myk-red-200: #fbb3a2;
+  --brand-myk-red-300: #fb6977;
+  --brand-myk-red-400: #fe2e36;
+  --brand-myk-teal-300: #05b0b9;
+
+  /* ─── Primitive · Opacity overlays (black) ─── */
+  --opacity-black-5: #1314150d; /* black @ 5%  */
+  --opacity-black-10: #1314151a; /* black @ 10% */
+  --opacity-black-20: #13141533; /* black @ 20% */
+
+  /* ─── Semantic · Text ─── */
+  --text-primary: var(--gray-900);
+  --text-secondary-01: var(--gray-600);
+  --text-secondary-02: var(--gray-650);
+  --text-secondary-03: var(--gray-600);
+  --text-secondary-04: var(--gray-600);
+  --text-tertiary-01: var(--gray-500);
+  --text-tertiary-02: var(--gray-550);
+  --text-tertiary-03: var(--gray-500);
+  --text-tertiary-04: var(--gray-500);
+  --text-disabled-01: var(--gray-300);
+  --text-disabled-02: var(--gray-350);
+  --text-disabled-03: var(--gray-300);
+  --text-disabled-04: var(--gray-300);
+  --text-inverse: var(--static-white);
+  --text-feedback-critical-01: var(--red-500);
+
+  /* ─── Semantic · Icon ─── */
+  --icon-primary: var(--gray-900);
+  --icon-secondary-01: var(--gray-600);
+  --icon-secondary-02: var(--gray-650);
+  --icon-secondary-03: var(--gray-600);
+  --icon-secondary-04: var(--gray-600);
+  --icon-tertiary-04: var(--gray-500);
+
+  /* ─── Semantic · Surface ─── */
+  --surface-primary-01: var(--static-white);
+  --surface-primary-02: var(--gray-25);
+  --surface-primary-03: var(--static-white);
+  --surface-primary-04: var(--static-white);
+  --surface-on-white-inverse: var(--gray-25);
+
+  /* ─── Semantic · Background ─── */
+  --background-default: var(--static-white);
+  --background-primary: var(--static-white);
+
+  /* ─── Semantic · Fill ─── */
+  --fill-primary: var(--gray-900);
+  --fill-primary-hover: var(--gray-750);
+  --fill-primary-pressed: var(--gray-700);
+  --fill-tertiary: var(--static-white);
+  --fill-secondary-01: var(--gray-100);
+  --fill-secondary-02: var(--gray-100);
+  --fill-secondary-03: var(--gray-100);
+  --fill-secondary-04: var(--gray-100);
+  --fill-secondary-hover-01: var(--gray-150);
+  --fill-secondary-hover-02: var(--gray-150);
+  --fill-secondary-hover-03: var(--gray-150);
+  --fill-secondary-hover-04: var(--gray-150);
+  --fill-secondary-pressed-01: var(--gray-200);
+  --fill-secondary-pressed-02: var(--gray-200);
+  --fill-secondary-pressed-03: var(--gray-200);
+  --fill-secondary-pressed-04: var(--gray-200);
+  --fill-tertiary-hover-01: var(--gray-50);
+  --fill-tertiary-hover-02: var(--gray-100);
+  --fill-tertiary-hover-03: var(--gray-50);
+  --fill-tertiary-hover-04: var(--gray-50);
+  --fill-tertiary-pressed-01: var(--gray-100);
+  --fill-tertiary-pressed-02: var(--gray-150);
+  --fill-tertiary-pressed-03: var(--gray-100);
+  --fill-tertiary-pressed-04: var(--gray-100);
+  --fill-disabled-01: var(--gray-50);
+  --fill-disabled-02: var(--gray-75);
+  --fill-disabled-03: var(--gray-50);
+  --fill-disabled-04: var(--gray-50);
+
+  /* ─── Semantic · Border ─── */
+  --border-primary-01: var(--gray-400);
+  --border-primary-02: var(--gray-400);
+  --border-primary-03: var(--gray-400);
+  --border-primary-04: var(--gray-400);
+  --border-primary-hover-01: var(--gray-600);
+  --border-primary-hover-02: var(--gray-600);
+  --border-primary-hover-03: var(--gray-600);
+  --border-primary-hover-04: var(--gray-600);
+  --border-primary-pressed: var(--gray-900);
+  --border-primary-focused: var(--gray-900);
+  --border-secondary-01: var(--gray-100);
+  --border-secondary-02: var(--gray-150);
+  --border-secondary-03: var(--gray-100);
+  --border-secondary-04: var(--gray-100);
+  --border-tertiary-01: var(--gray-50);
+  --border-tertiary-02: var(--gray-75);
+  --border-tertiary-03: var(--gray-50);
+  --border-tertiary-04: var(--gray-50);
+  --border-subtle-01: var(--gray-150);
+  --border-subtle-02: var(--gray-150);
+  --border-subtle-03: var(--gray-150);
+  --border-subtle-04: var(--gray-150);
+  --border-disabled-01: var(--gray-150);
+  --border-disabled-02: var(--gray-150);
+  --border-disabled-03: var(--gray-150);
+  --border-disabled-04: var(--gray-150);
+  --border-inverse: var(--gray-900);
+  --border-feedback-critical: var(--red-500);
+
+  /* ─── Semantic · Elevation (layer surface colors) ─── */
+  --elevation-level-0: var(--static-white);
+  --elevation-level-1: var(--static-white);
+  --elevation-level-2: var(--gray-25);
+  --elevation-level-3: var(--static-white);
+  --elevation-level-4: var(--static-white);
+
+  /* ─── Semantic · Elevation (composite drop-shadows, flattened from Figma effects) ─── */
+  --elevation-shadow-1: 0 2px 4px 0 var(--opacity-black-10),
+    0 0 2px 0 var(--opacity-black-5);
+  --elevation-shadow-2: 0 4px 8px 0 var(--opacity-black-10),
+    0 0 4px 0 var(--opacity-black-5);
+  --elevation-shadow-3: 0 8px 12px 0 var(--opacity-black-20),
+    0 0 8px 0 var(--opacity-black-5);
+
+  /* ─── Semantic · Chip (component-level) ─── */
+  --chip-fill-inactive-default: var(--gray-50);
+  --chip-fill-inactive-pressed: var(--gray-150);
+
+  /* ─── Semantic · Brand entrypoint ─── */
+  --primary-primary: var(--gray-900);
+}
