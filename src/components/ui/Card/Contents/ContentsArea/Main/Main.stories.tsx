@@ -57,3 +57,21 @@ export const TotalOnly: Story = {
     totalAmount: "108,170",
   },
 };
+
+/** `type="mainDisabled"` — 통신요금 상품이 없을 때의 빈 상태. 아이콘 + 안내 문구 + 버튼. */
+export const MainDisabled: Story = {
+  args: {
+    type: "mainDisabled",
+    buttonArea: {
+      primaryLabel: "해지명세서 조회",
+      secondaryLabel: "해시상품 요금납부",
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByText("이용중인 상품이 없습니다.")
+    ).toBeInTheDocument();
+    await expect(canvas.getByText("해지명세서 조회")).toBeInTheDocument();
+  },
+};

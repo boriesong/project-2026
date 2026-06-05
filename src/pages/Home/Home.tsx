@@ -57,11 +57,8 @@ export function Home({ className, ...props }: HomeProps) {
       )}
       {...props}
     >
-      {/* 고정 상단 — StatusBar + TopNavigation(menu: 햄버거 + 알림 + 검색) */}
-      <TopArea
-        className="shrink-0"
-        navigationProps={{ showMenuButton: true }}
-      />
+      {/* 고정 상단 — StatusBar + TopNavigation(menu default: 햄버거 없이 알림 + 검색) */}
+      <TopArea className="shrink-0" />
 
       {/* 스크롤 영역 */}
       <div className="flex flex-1 flex-col items-center gap-3 overflow-y-auto pb-6">
@@ -69,7 +66,11 @@ export function Home({ className, ...props }: HomeProps) {
         <Subtitle line1="케이티님" line2="행복한 하루되세요!" />
 
         {/* 2. 인터넷 계정 정보 — labelType(타이틀만, ContentsArea 없음) */}
+        {/* Subtitle과의 간격 40px: 컨테이너 gap-3(12px) + margin-top 28px = var(--space-40) */}
         <CardContents
+          style={{
+            marginTop: "calc(var(--space-40, 40px) - var(--space-12, 12px))",
+          }}
           titleArea={{
             type: "labelType",
             typeLabel: "인터넷",

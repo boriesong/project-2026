@@ -14,7 +14,7 @@ const meta: Meta<typeof TextButton> = {
     docs: {
       description: {
         component:
-          "Figma `TextButton (type=Chevron, size=XSmall(24), compact=On)` 마스터 구현. caption/medium 타이포 + 12×12 chevron-right 아이콘(stroke=currentColor → text color 자동 추종). 4 상태는 `:hover` / `:active` / `:disabled` 로 자연 동작.",
+          "Figma `TextButton` 마스터 구현. caption/medium 타이포 + 12×12 chevron-right 아이콘(stroke=currentColor → text color 자동 추종). 4 상태는 `:hover` / `:active` / `:disabled` 로 자연 동작.",
       },
     },
   },
@@ -22,16 +22,6 @@ const meta: Meta<typeof TextButton> = {
     children: "레이블",
   },
   argTypes: {
-    trailingIcon: {
-      control: "select",
-      options: ["chevron-right"],
-      description: "향후 다른 type 추가 예정",
-    },
-    size: {
-      control: "select",
-      options: ["xsmall"],
-      description: "향후 다른 사이즈 추가 예정",
-    },
     disabled: { control: "boolean" },
     _visualState: {
       control: "select",

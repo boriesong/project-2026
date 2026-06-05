@@ -8,10 +8,11 @@ figma.connect(
   {
     props: {
       type: figma.enum("type", {
-        LabelText: "labelText",
-        LabelIcon: "labelIcon",
-        LabelTextBtn: "labelTextBtn",
+        labelText: "labelText",
+        labelIcon: "labelIcon",
+        labelTextBtn: "labelTextBtn",
         labelType: "labelType",
+        textOnly: "textOnly",
       }),
       titleIcon: figma.boolean("titleIcon"),
       rightIcon: figma.boolean("rightIcon"),

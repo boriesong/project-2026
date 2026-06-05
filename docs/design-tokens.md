@@ -171,28 +171,59 @@ Semantic 컬러만 Tailwind 네임스페이스로 노출 → utility 형태로 �
 
 Figma 합성 토큰(5축: family + size + weight + line-height + letter-spacing)은 CSS custom property 1개로 표현 불가 →
 `src/index.css` 의 `@utility` 로 선언. Tailwind 변형(`hover:`, `md:`) 모두 동작.
-사용: `<h1 className="display2-large">…`.
+사용: `<h1 className="title-xlarge-bold">…`.
 
-| Figma                           | Utility 클래스           | family                     | size               |                        weight | line-height | letter-spacing |
-| ------------------------------- | ------------------------ | -------------------------- | ------------------ | ----------------------------: | ----------: | -------------: |
-| `caption/medium (12, 500)`      | `.caption-medium`        | `--font-family-pretendard` | `--font-size-12`   |  `--font-weight-medium` (500) |        1.48 |              0 |
-| `label3/small (13, 500)`        | `.label3-small`          | `--font-family-pretendard` | `--font-size-13`   |        `--font-weight-medium` |        1.48 |              0 |
-| `label3/small (13, 600)`        | `.label3-small-semibold` | `--font-family-pretendard` | `--font-size-13`   |      `--font-weight-semibold` |        1.48 |              0 |
-| `body3/small (14, 500)`         | `.body3-small`           | `--font-family-pretendard` | `--font-size-14`   |        `--font-weight-medium` |        1.48 |              0 |
-| `body3/reading/small (14, 400)` | `.body3-reading-small`   | `--font-family-pretendard` | `--font-size-14`   | `--font-weight-regular` (400) |        1.58 |              0 |
-| `label1/large (17, 500)`        | `.label1-large`          | `--font-family-pretendard` | `--font-size-17` ⓘ |        `--font-weight-medium` |        1.48 |              0 |
-| `title2/medium (18, 700)`       | `.title2-medium`         | `--font-family-pretendard` | `--font-size-18`   |          `--font-weight-bold` |        1.48 |              0 |
-| `body1/large (16, 700)`         | `.body1-large`           | `--font-family-pretendard` | `--font-size-16`   |          `--font-weight-bold` |        1.48 |              0 |
-| `body3/small (14, 700)`         | `.body3-small-bold`      | `--font-family-pretendard` | `--font-size-14`   |          `--font-weight-bold` |        1.48 |              0 |
-| `label4/xsmall (10, 500)`       | `.label4-xsmall`         | `--font-family-pretendard` | `--font-size-10`   |        `--font-weight-medium` |        1 ⓘⓘ |              0 |
-| `display2/large (40, 700)`      | `.display2-large`        | `--font-family-pretendard` | `--font-size-40`   |    `--font-weight-bold` (700) |         1.3 |           -1px |
+네이밍은 Figma `semantic/typography` 토큰 구조 `{category}-{size}-{weight}` 를 따름 (출처: Figma `4KU6pBQi5NMtAsciEC6xCp`, node `40057082:23074`, 2026-06-05 `get_design_context` 로 추출).
+이전 번호형 네이밍(`title1`/`title2`/`body1`/`body3`/`label1`/`label3`/`label4`/`caption`)은 의미형으로 마이그레이션됨 (매핑은 표 아래 참고).
 
-ⓘ `--font-size-17: 17px` 은 Figma primitive 에 없어 이번에 spacing.css 에 추가됨 (composite 가 요구).
-ⓘⓘ `label4/xsmall` 의 Figma `lineHeight: 100` 은 `100%` 의 의미로 해석 → `line-height: 1` 로 확정 (2026-06-03).
+| Figma 토큰                            | Utility 클래스                | family                     | size               |                        weight | line-height | letter-spacing |
+| ------------------------------------- | ----------------------------- | -------------------------- | ------------------ | ----------------------------: | ----------: | -------------: |
+| `title.xlarge.bold (24, 700)`         | `.title-xlarge-bold` 🆕       | `--font-family-pretendard` | `--font-size-24`   |          `--font-weight-bold` |        1.48 |              0 |
+| `title.large.bold (20, 700)`          | `.title-large-bold`           | `--font-family-pretendard` | `--font-size-20`   |          `--font-weight-bold` |        1.48 |              0 |
+| `title.medium.semibold (18,600)`      | `.title-medium-semibold` 🆕   | `--font-family-pretendard` | `--font-size-18`   |      `--font-weight-semibold` |        1.48 |              0 |
+| `title.medium.bold (18, 700)`         | `.title-medium-bold`          | `--font-family-pretendard` | `--font-size-18`   |          `--font-weight-bold` |        1.48 |              0 |
+| `body.large.bold (16, 700)`           | `.body-large-bold`            | `--font-family-pretendard` | `--font-size-16`   |          `--font-weight-bold` |        1.48 |              0 |
+| `body.medium.semibold (15,600)`       | `.body-medium-semibold` 🆕    | `--font-family-pretendard` | `--font-size-15`   |      `--font-weight-semibold` |        1.48 |              0 |
+| `body.medium.bold (15, 700)`          | `.body-medium-bold` 🆕        | `--font-family-pretendard` | `--font-size-15`   |          `--font-weight-bold` |        1.48 |              0 |
+| `body.small.medium (14, 500)`         | `.body-small-medium`          | `--font-family-pretendard` | `--font-size-14`   |  `--font-weight-medium` (500) |        1.48 |              0 |
+| `body.small.semibold (14, 600)`       | `.body-small-semibold` 🆕     | `--font-family-pretendard` | `--font-size-14`   |      `--font-weight-semibold` |        1.48 |              0 |
+| `body.small.bold (14, 700)`           | `.body-small-bold`            | `--font-family-pretendard` | `--font-size-14`   |          `--font-weight-bold` |        1.48 |              0 |
+| `body.reading.small.regular (14,400)` | `.body-reading-small-regular` | `--font-family-pretendard` | `--font-size-14`   | `--font-weight-regular` (400) |        1.58 |              0 |
+| `body.reading.small.bold (14,700)`    | `.body-reading-small-bold` 🆕 | `--font-family-pretendard` | `--font-size-14`   |          `--font-weight-bold` |        1.58 |              0 |
+| `label.large.medium (17, 500)`        | `.label-large-medium`         | `--font-family-pretendard` | `--font-size-17` ⓘ |        `--font-weight-medium` |        1.48 |              0 |
+| `label.small.medium (13, 500)`        | `.label-small-medium`         | `--font-family-pretendard` | `--font-size-13`   |        `--font-weight-medium` |        1.48 |              0 |
+| `label.small.semibold (13,600)`       | `.label-small-semibold`       | `--font-family-pretendard` | `--font-size-13`   |      `--font-weight-semibold` |        1.48 |              0 |
+| `label.xsmall.medium (10, 500)`       | `.label-xsmall-medium`        | `--font-family-pretendard` | `--font-size-10`   |        `--font-weight-medium` |        1 ⓘⓘ |              0 |
+| `label.xsmall.semibold (10,600)`      | `.label-xsmall-semibold` 🆕   | `--font-family-pretendard` | `--font-size-10`   |      `--font-weight-semibold` |     1.48 ⓘⓘ |              0 |
+| `label.xsmall.bold (10, 700)`         | `.label-xsmall-bold` 🆕       | `--font-family-pretendard` | `--font-size-10`   |          `--font-weight-bold` |        1 ⓘⓘ |              0 |
+| `caption.medium.medium (12,500)`      | `.caption-medium-medium`      | `--font-family-pretendard` | `--font-size-12`   |  `--font-weight-medium` (500) |        1.48 |              0 |
+| `display2/large (40, 700)` ⓘⓘⓘ        | `.display2-large`             | `--font-family-pretendard` | `--font-size-40`   |    `--font-weight-bold` (700) |         1.3 |           -1px |
+
+🆕 = 2026-06-05 신규 추가(8종). 나머지는 기존 utility 를 의미형 이름으로 리네임(번호형→의미형).
+
+ⓘ `--font-size-17: 17px` 은 Figma primitive 에 없어 spacing.css 에 추가됨 (composite 가 요구).
+ⓘⓘ `label.xsmall.*` 의 Figma `lineHeight: 100` 은 `100%` 의미로 해석 → `line-height: 1` 로 확정. 단 `label.xsmall.semibold` 만 Figma 가 `148%` 로 명시(원본 자체의 불일치)하여 `1.48` 그대로 반영.
+ⓘⓘⓘ `display2/large` 는 위 두 노드 테이블에 없음(이전 버전 토큰). 기존 코드 유지 차원에서 보존 — 의미형 이름이 부여되지 않음.
+
+### 번호형 → 의미형 리네임 매핑 (2026-06-05)
+
+| 이전(번호형)             | 현재(의미형)                  |
+| ------------------------ | ----------------------------- |
+| `.title1-large`          | `.title-large-bold`           |
+| `.title2-medium`         | `.title-medium-bold`          |
+| `.body1-large`           | `.body-large-bold`            |
+| `.body3-small`           | `.body-small-medium`          |
+| `.body3-small-bold`      | `.body-small-bold`            |
+| `.body3-reading-small`   | `.body-reading-small-regular` |
+| `.label1-large`          | `.label-large-medium`         |
+| `.label3-small`          | `.label-small-medium`         |
+| `.label3-small-semibold` | `.label-small-semibold`       |
+| `.label4-xsmall`         | `.label-xsmall-medium`        |
+| `.caption-medium`        | `.caption-medium-medium`      |
 
 ## 아이콘 컴포넌트
 
-Figma `Icon` 섹션(노드 `40057082:24918`)의 25개를 `src/components/icons/icons.tsx` 의 named export 로 인라인. SVG path 는 `currentColor` 로 그려져 부모 `text-*` 색을 자동 추종. 크기는 `--icon-size-*` 토큰 7단계.
+Figma `Icon` 섹션(노드 `40057082:24918`)의 25개 + 추가 2개(`ic/line/info`, `ic/fill/delete`) = 27개를 `src/components/icons/icons.tsx` 의 named export 로 인라인. SVG path 는 `currentColor` 로 그려져 부모 `text-*` 색을 자동 추종. 크기는 `--icon-size-*` 토큰 7단계.
 
 사용:
 
@@ -224,33 +255,35 @@ interface IconProps
 
 ### Figma → Identifier 매핑
 
-| Figma 이름            | Identifier       | 비고                                       |
-| --------------------- | ---------------- | ------------------------------------------ |
-| ic/line/refresh       | `Refresh`        | scale-x 플립 적용                          |
-| ic/line/desktop       | `Desktop`        |                                            |
-| ic/line/moblie        | `Mobile`         | ⚠ Figma 오타(`moblie`) 정정                |
-| ic/line/unlock        | `Unlock`         |                                            |
-| ic/line/lock          | `Lock`           |                                            |
-| ic/line/alarm         | `Alarm`          |                                            |
-| ic/line/alarm_unread  | `AlarmUnread`    | 배지 고정 `text-feedback-critical-01`      |
-| ic/line/menu          | `Menu`           |                                            |
-| ic/line/chevron_up    | `ChevronUp`      |                                            |
-| ic/line/chevron_down  | `ChevronDown`    |                                            |
-| ic/line/chevron_left  | `ChevronLeft`    |                                            |
-| ic/line/chevron_right | `ChevronRight`   |                                            |
-| ic/line/kt_logo       | `KtLogo`         |                                            |
-| ic/line/shopper bag   | `ShopperBag`     |                                            |
-| ic/line/benefit       | `Benefit`        |                                            |
-| ic/line/home          | `Home`           |                                            |
-| ic/line/close         | `Close`          |                                            |
-| ic/line/search        | `Search`         |                                            |
-| ic/fill/k_logo        | `KLogoFill`      |                                            |
-| ic/fill/kt_logo       | `KtLogoFill`     |                                            |
-| ic/fill/shopper bag   | `ShopperBagFill` |                                            |
-| ic/fill/benefit       | `BenefitFill`    |                                            |
-| ic/fill/home          | `HomeFill`       |                                            |
-| ic/fill/k_logo_red    | `KLogoRedFill`   | 본체 고정 `brand-myk-red-400` + 그라데이션 |
-| ic/fill/bookmark      | `BookmarkFill`   | 별 고정 `static-white`, 본체 currentColor  |
+| Figma 이름            | Identifier       | 비고                                           |
+| --------------------- | ---------------- | ---------------------------------------------- |
+| ic/line/refresh       | `Refresh`        | scale-x 플립 적용                              |
+| ic/line/desktop       | `Desktop`        |                                                |
+| ic/line/moblie        | `Mobile`         | ⚠ Figma 오타(`moblie`) 정정                    |
+| ic/line/unlock        | `Unlock`         |                                                |
+| ic/line/lock          | `Lock`           |                                                |
+| ic/line/alarm         | `Alarm`          |                                                |
+| ic/line/alarm_unread  | `AlarmUnread`    | 배지 고정 `text-feedback-critical-01`          |
+| ic/line/menu          | `Menu`           |                                                |
+| ic/line/chevron_up    | `ChevronUp`      |                                                |
+| ic/line/chevron_down  | `ChevronDown`    |                                                |
+| ic/line/chevron_left  | `ChevronLeft`    |                                                |
+| ic/line/chevron_right | `ChevronRight`   |                                                |
+| ic/line/kt_logo       | `KtLogo`         |                                                |
+| ic/line/shopper bag   | `ShopperBag`     |                                                |
+| ic/line/benefit       | `Benefit`        |                                                |
+| ic/line/home          | `Home`           |                                                |
+| ic/line/close         | `Close`          |                                                |
+| ic/line/info          | `Info`           |                                                |
+| ic/line/search        | `Search`         |                                                |
+| ic/fill/k_logo        | `KLogoFill`      |                                                |
+| ic/fill/kt_logo       | `KtLogoFill`     |                                                |
+| ic/fill/shopper bag   | `ShopperBagFill` |                                                |
+| ic/fill/benefit       | `BenefitFill`    |                                                |
+| ic/fill/home          | `HomeFill`       |                                                |
+| ic/fill/k_logo_red    | `KLogoRedFill`   | 본체 고정 `brand-myk-red-400` + 그라데이션     |
+| ic/fill/bookmark      | `BookmarkFill`   | 별 고정 `static-white`, 본체 currentColor      |
+| ic/fill/delete        | `DeleteFill`     | 채움 원+X, 본체 currentColor (X 투명 knockout) |
 
 ### 네이밍 규칙
 

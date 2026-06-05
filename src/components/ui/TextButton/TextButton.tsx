@@ -2,8 +2,6 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export interface TextButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
-  trailingIcon?: "chevron-right"; // 향후 type 변형 확장 슬롯
-  size?: "xsmall"; // 향후 사이즈 변형 확장 슬롯
   /** @internal Force visual state for design docs/stories. Don't use in production. */
   _visualState?: "hover" | "pressed";
   children?: ReactNode;
@@ -11,7 +9,7 @@ export interface TextButtonProps
 
 const BASE =
   // min-h-[18px] = font-size 12 × line-height 1.48 ≈ 17.76 ≈ 18. 텍스트 라인박스 최소 강제 (Figma 직값).
-  "inline-flex items-center justify-center min-w-12 min-h-[18px] rounded-[var(--radius-4)] caption-medium cursor-pointer";
+  "inline-flex items-center justify-center min-w-12 min-h-[18px] rounded-[var(--radius-4)] caption-medium-medium cursor-pointer";
 
 const STATE = {
   default:
@@ -46,8 +44,6 @@ function ChevronRight() {
 }
 
 export function TextButton({
-  trailingIcon: _trailingIcon = "chevron-right",
-  size: _size = "xsmall",
   _visualState,
   className,
   type = "button",

@@ -10,8 +10,7 @@ figma.connect(
   {
     props: {
       label: figma.string("Label"),
-      variant: figma.enum("Type", { Tertiary: "tertiary" }),
     },
-    example: (props) => <Button variant={props.variant}>{props.label}</Button>,
+    example: (props) => <Button>{props.label}</Button>,
   }
 );

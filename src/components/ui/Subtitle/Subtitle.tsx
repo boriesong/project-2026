@@ -10,7 +10,7 @@ export interface SubtitleProps
 
 // w-[360px] / 내부 w-[320px] 는 Figma space 스케일 외 직값 — 디자인 원본 반영.
 const BASE = "flex items-center w-[360px] h-[62px] pt-6 pb-4 px-5";
-const TEXT = "w-[320px] title1-large text-text-primary";
+const TEXT = "w-[320px] title-large-bold text-text-primary";
 
 function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");

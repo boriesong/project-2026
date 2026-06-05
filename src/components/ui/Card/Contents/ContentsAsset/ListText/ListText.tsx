@@ -26,7 +26,7 @@ export function ListText({
       {...props}
     >
       {icon}
-      <p className="body3-reading-small whitespace-nowrap text-text-primary">
+      <p className="body-reading-small-regular whitespace-nowrap text-text-primary">
         {children}
       </p>
     </div>

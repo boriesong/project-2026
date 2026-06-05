@@ -14,7 +14,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          "Figma `Type=Tertiary` 마스터 1:1 구현. 4 상태(Default/Hover/Pressed/Disabled)는 `:hover` / `:active` / `:disabled` CSS 의사클래스로 자연 동작. Primary/Secondary 는 별도 마스터 노드라 추후 추가.",
+          "Figma `Button` 마스터 1:1 구현. 4 상태(Default/Hover/Pressed/Disabled)는 `:hover` / `:active` / `:disabled` CSS 의사클래스로 자연 동작.",
       },
     },
   },
@@ -22,11 +22,6 @@ const meta: Meta<typeof Button> = {
     children: "레이블",
   },
   argTypes: {
-    variant: {
-      control: "select",
-      options: ["tertiary"],
-      description: "향후 primary / secondary 추가 예정",
-    },
     disabled: { control: "boolean" },
     _visualState: {
       control: "select",

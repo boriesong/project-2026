@@ -18,6 +18,8 @@ import {
   Home,
   Close,
   Search,
+  Info,
+  DeleteFill,
   KLogoFill,
   KtLogoFill,
   ShopperBagFill,
@@ -40,7 +42,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Figma Icon 섹션(노드 40057082:24918)의 25개 아이콘. SVG 는 `currentColor` 로 그려져 부모 `text-*` 색을 자동 추종. 고정색 4건: `AlarmUnread` 배지(red-500), `BookmarkFill` 별(static-white), `KLogoRedFill` 본체(brand-myk-red-400).",
+          "Figma Icon 섹션(노드 40057082:24918)의 27개 아이콘. SVG 는 `currentColor` 로 그려져 부모 `text-*` 색을 자동 추종. 고정색 4건: `AlarmUnread` 배지(red-500), `BookmarkFill` 별(static-white), `KLogoRedFill` 본체(brand-myk-red-400).",
       },
     },
   },
@@ -70,6 +72,8 @@ const ALL: Entry[] = [
   { id: "Home", Component: Home },
   { id: "Close", Component: Close },
   { id: "Search", Component: Search },
+  { id: "Info", Component: Info },
+  { id: "DeleteFill", Component: DeleteFill },
   { id: "KLogoFill", Component: KLogoFill },
   { id: "KtLogoFill", Component: KtLogoFill },
   { id: "ShopperBagFill", Component: ShopperBagFill },

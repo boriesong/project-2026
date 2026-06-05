@@ -104,10 +104,13 @@
  * Composite typography utilities (Tailwind v4 @utility)
  * Figma 합성 토큰을 5축(family/size/weight/line-height/letter-spacing)
  * 단위 클래스로 노출. Tailwind 의 모든 variant(`hover:`, `md:`, …) 동작.
- * `label4/xsmall` 은 Figma 의 `lineHeight: 100` 비정상값 미해결 → 보류.
+ * 네이밍은 Figma semantic/typography 토큰 구조({category}-{size}-{weight})를 따름.
+ * (2026-06-05) Figma 4KU6pBQi5NMtAsciEC6xCp node 40057082:23074 기준으로
+ * 번호형(title1/title2/body1/body3/label1/label3/label4) → 의미형으로 마이그레이션.
+ * `label-xsmall-*` 의 lineHeight 는 Figma 원본의 `100`(=100%) 을 line-height:1 로 해석.
  * ───────────────────────────────────────────────────────────── */
 
-@utility caption-medium {
+@utility caption-medium-medium {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-medium);
@@ -115,7 +118,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility label3-small {
+@utility label-small-medium {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-medium);
@@ -123,7 +126,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility label3-small-semibold {
+@utility label-small-semibold {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-semibold);
@@ -131,7 +134,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility body3-small {
+@utility body-small-medium {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
@@ -139,7 +142,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility body3-reading-small {
+@utility body-reading-small-regular {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-regular);
@@ -147,7 +150,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility label1-large {
+@utility label-large-medium {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-17);
   font-weight: var(--font-weight-medium);
@@ -163,14 +166,15 @@
   letter-spacing: -1px;
 }
 
-@utility title1-large {
+@utility title-large-bold {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-20);
   font-weight: var(--font-weight-bold);
   line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility title2-medium {
+@utility title-medium-bold {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-18);
   font-weight: var(--font-weight-bold);
@@ -178,7 +182,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility body1-large {
+@utility body-large-bold {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-16);
   font-weight: var(--font-weight-bold);
@@ -186,7 +190,7 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-@utility body3-small-bold {
+@utility body-small-bold {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-bold);
@@ -194,12 +198,78 @@
   letter-spacing: var(--font-letter-spacing-base);
 }
 
-/* label4/xsmall — Figma 원본의 `lineHeight: 100` 은 100% 로 해석 → line-height: 1.
- * docs/design-tokens.md 의 "미반영 토큰" 항목에서 이 결정과 함께 해제됨. */
-@utility label4-xsmall {
+/* label-xsmall-* — Figma 원본의 `lineHeight: 100` 은 100% 로 해석 → line-height: 1.
+ * (xsmall.semibold 만 Figma 가 148% 로 명시 — 원본 자체의 불일치를 그대로 반영) */
+@utility label-xsmall-medium {
   font-family: var(--font-family-pretendard);
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+/* ─── 신규 (2026-06-05, Figma node 40057082:23074 에서 추가) ─── */
+
+@utility title-xlarge-bold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility title-medium-semibold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body-medium-semibold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body-medium-bold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body-small-semibold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility body-reading-small-bold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.58;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility label-xsmall-semibold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.48;
+  letter-spacing: var(--font-letter-spacing-base);
+}
+
+@utility label-xsmall-bold {
+  font-family: var(--font-family-pretendard);
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-bold);
   line-height: 1;
   letter-spacing: var(--font-letter-spacing-base);
 }

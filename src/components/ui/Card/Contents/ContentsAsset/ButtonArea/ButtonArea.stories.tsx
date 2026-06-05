@@ -28,7 +28,17 @@ export default meta;
 
 type Story = StoryObj<typeof ButtonArea>;
 
+/** 레이블 미지정 시 두 버튼 모두 기본값 "레이블" 로 표시된다. (Figma 기본 상태) */
 export const Default: Story = {
+  args: {},
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByText("레이블")).toHaveLength(2);
+  },
+};
+
+/** 실제 사용 예시 — 좌/우 버튼에 커스텀 레이블. */
+export const WithLabels: Story = {
   args: {
     primaryLabel: "즉시납부",
     secondaryLabel: "납부방법 변경",

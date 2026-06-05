@@ -1,7 +1,7 @@
 ---
 name: qa-reporter
 description: "전체 QA 리포트를 생성하는 에이전트. 코드 검사 + Figma 원본 비교까지 수행. 'QA 돌려줘', 'QA 리포트', '전체 검사', '품질 확인', '릴리즈 전 검사' 요청 시 자동 위임."
-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__figma__get_variable_defs, mcp__figma__get_metadata, mcp__figma__get_design_context, mcp__figma__get_screenshot
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__claude_ai_Figma__get_variable_defs, mcp__claude_ai_Figma__get_metadata, mcp__claude_ai_Figma__get_design_context, mcp__claude_ai_Figma__get_screenshot
 model: inherit
 memory: project
 ---

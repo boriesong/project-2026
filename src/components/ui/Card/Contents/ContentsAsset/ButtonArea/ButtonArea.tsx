@@ -3,8 +3,10 @@ import { Button } from "../../../../Button";
 
 export interface ButtonAreaProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  primaryLabel: ReactNode;
-  secondaryLabel: ReactNode;
+  /** 좌측 버튼 레이블. 기본 "레이블". */
+  primaryLabel?: ReactNode;
+  /** 우측 버튼 레이블. 기본 "레이블". */
+  secondaryLabel?: ReactNode;
   onPrimaryClick?: MouseEventHandler<HTMLButtonElement>;
   onSecondaryClick?: MouseEventHandler<HTMLButtonElement>;
 }
@@ -14,8 +16,8 @@ function cn(...classes: (string | false | null | undefined)[]) {
 }
 
 export function ButtonArea({
-  primaryLabel,
-  secondaryLabel,
+  primaryLabel = "레이블",
+  secondaryLabel = "레이블",
   onPrimaryClick,
   onSecondaryClick,
   className,

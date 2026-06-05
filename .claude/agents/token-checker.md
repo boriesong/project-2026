@@ -1,7 +1,7 @@
 ---
 name: token-checker
 description: "디자인 토큰 동기화를 확인하는 에이전트. '토큰 확인', '토큰 동기화', 'check tokens', 'sync tokens', '토큰 비교' 요청 시 자동 위임. Figma MCP의 get_variable_defs 응답이 크므로 서브에이전트에서 처리."
-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__figma__get_variable_defs, mcp__figma__get_metadata, mcp__figma__get_design_context, mcp__figma__get_screenshot
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__claude_ai_Figma__get_variable_defs, mcp__claude_ai_Figma__get_metadata, mcp__claude_ai_Figma__get_design_context, mcp__claude_ai_Figma__get_screenshot
 model: inherit
 ---
 

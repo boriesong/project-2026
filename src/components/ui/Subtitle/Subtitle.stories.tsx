@@ -15,7 +15,7 @@ const meta: Meta<typeof Subtitle> = {
     docs: {
       description: {
         component:
-          "Figma `Subtitle` 구현. 2줄 인사말 텍스트 블록. title1-large 타이포 + text/primary. `line1`(필수)/`line2`(선택) props 로 텍스트 주입. variant/state/size 없는 단일 정적 프레임.",
+          "Figma `Subtitle` 구현. 2줄 인사말 텍스트 블록. title-large-bold 타이포 + text/primary. `line1`(필수)/`line2`(선택) props 로 텍스트 주입. variant/state/size 없는 단일 정적 프레임.",
       },
     },
   },

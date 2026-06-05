@@ -13,7 +13,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "font-family · font-size · font-weight primitive. composite 타이포 토큰(caption/medium 등 6개)은 후속 작업에서 typography.css 로 분리 예정.",
+          "font-family · font-size · font-weight primitive 및 composite 타이포 토큰(Figma semantic/typography 19종). composite 는 Tailwind v4 @utility 로 선언 (src/index.css).",
       },
     },
   },
@@ -116,30 +116,110 @@ export const FontFamily: Story = {
 };
 
 const COMPOSITES = [
+  // title
+  {
+    utility: "title-xlarge-bold",
+    figma: "title.xlarge.bold (24, 700)",
+    spec: "24px · Bold 700 · 1.48 · 0",
+  },
+  {
+    utility: "title-large-bold",
+    figma: "title.large.bold (20, 700)",
+    spec: "20px · Bold 700 · 1.48 · 0",
+  },
+  {
+    utility: "title-medium-semibold",
+    figma: "title.medium.semibold (18, 600)",
+    spec: "18px · SemiBold 600 · 1.48 · 0",
+  },
+  {
+    utility: "title-medium-bold",
+    figma: "title.medium.bold (18, 700)",
+    spec: "18px · Bold 700 · 1.48 · 0",
+  },
+  // body
+  {
+    utility: "body-large-bold",
+    figma: "body.large.bold (16, 700)",
+    spec: "16px · Bold 700 · 1.48 · 0",
+  },
+  {
+    utility: "body-medium-semibold",
+    figma: "body.medium.semibold (15, 600)",
+    spec: "15px · SemiBold 600 · 1.48 · 0",
+  },
+  {
+    utility: "body-medium-bold",
+    figma: "body.medium.bold (15, 700)",
+    spec: "15px · Bold 700 · 1.48 · 0",
+  },
+  {
+    utility: "body-small-medium",
+    figma: "body.small.medium (14, 500)",
+    spec: "14px · Medium 500 · 1.48 · 0",
+  },
+  {
+    utility: "body-small-semibold",
+    figma: "body.small.semibold (14, 600)",
+    spec: "14px · SemiBold 600 · 1.48 · 0",
+  },
+  {
+    utility: "body-small-bold",
+    figma: "body.small.bold (14, 700)",
+    spec: "14px · Bold 700 · 1.48 · 0",
+  },
+  {
+    utility: "body-reading-small-regular",
+    figma: "body.reading.small.regular (14, 400)",
+    spec: "14px · Regular 400 · 1.58 · 0",
+  },
+  {
+    utility: "body-reading-small-bold",
+    figma: "body.reading.small.bold (14, 700)",
+    spec: "14px · Bold 700 · 1.58 · 0",
+  },
+  // label
+  {
+    utility: "label-large-medium",
+    figma: "label.large.medium (17, 500)",
+    spec: "17px · Medium 500 · 1.48 · 0",
+  },
+  {
+    utility: "label-small-medium",
+    figma: "label.small.medium (13, 500)",
+    spec: "13px · Medium 500 · 1.48 · 0",
+  },
+  {
+    utility: "label-small-semibold",
+    figma: "label.small.semibold (13, 600)",
+    spec: "13px · SemiBold 600 · 1.48 · 0",
+  },
+  {
+    utility: "label-xsmall-medium",
+    figma: "label.xsmall.medium (10, 500)",
+    spec: "10px · Medium 500 · 1 · 0",
+  },
+  {
+    utility: "label-xsmall-semibold",
+    figma: "label.xsmall.semibold (10, 600)",
+    spec: "10px · SemiBold 600 · 1.48 · 0",
+  },
+  {
+    utility: "label-xsmall-bold",
+    figma: "label.xsmall.bold (10, 700)",
+    spec: "10px · Bold 700 · 1 · 0",
+  },
+  // caption
+  {
+    utility: "caption-medium-medium",
+    figma: "caption.medium.medium (12, 500)",
+    spec: "12px · Medium 500 · 1.48 · 0",
+  },
+  // legacy (이전 버전 토큰 — 위 두 노드 테이블엔 없음)
   {
     utility: "display2-large",
     figma: "display2/large (40, 700)",
     spec: "40px · Bold 700 · 1.3 · -1px",
-  },
-  {
-    utility: "label1-large",
-    figma: "label1/large (17, 500)",
-    spec: "17px · Medium 500 · 1.48 · 0",
-  },
-  {
-    utility: "body3-reading-small",
-    figma: "body3/reading/small (14, 400)",
-    spec: "14px · Regular 400 · 1.58 · 0",
-  },
-  {
-    utility: "body3-small",
-    figma: "body3/small (14, 500)",
-    spec: "14px · Medium 500 · 1.48 · 0",
-  },
-  {
-    utility: "caption-medium",
-    figma: "caption/medium (12, 500)",
-    spec: "12px · Medium 500 · 1.48 · 0",
   },
 ];
 
@@ -169,10 +249,12 @@ export const Composite: Story = {
       ))}
       <div className="p-4 rounded-[var(--radius-8)] bg-fill-disabled-01 mt-6">
         <p className="text-xs text-text-tertiary-01">
-          ⚠ <code>label4/xsmall (10, 500)</code> 은 Figma 의{" "}
-          <code>lineHeight: 100</code> 비정상값(1.x 도 아니고 100% 도 아닌
-          미상값)으로 인해 보류 — 디자이너 확인 후 추가. 진행 상황은{" "}
-          <code>docs/design-tokens.md</code> 참고.
+          ℹ <code>label.xsmall.*</code> 의 Figma <code>lineHeight: 100</code> 은{" "}
+          <code>100%</code> 의미로 해석 → <code>line-height: 1</code>. 단{" "}
+          <code>label.xsmall.semibold</code> 만 Figma 가 <code>148%</code> 로
+          명시(원본 불일치)하여 <code>1.48</code> 반영. 네이밍은 Figma
+          semantic/typography 구조를 따름(번호형→의미형 마이그레이션,
+          2026-06-05). 상세는 <code>docs/design-tokens.md</code> 참고.
         </p>
       </div>
     </div>

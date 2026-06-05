@@ -1,5 +1,5 @@
 import type { HTMLAttributes, MouseEventHandler, ReactNode } from "react";
-import { ChevronRight } from "../../../../../icons";
+import { ChevronRight, DeleteFill } from "../../../../../icons";
 import { ButtonArea } from "../../ContentsAsset";
 
 export interface MainAmountRow {
@@ -15,8 +15,15 @@ export interface MainAmountRow {
 
 export interface MainProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** 상단 큰 금액 (Bold 24px). */
-  totalAmount: ReactNode;
+  /**
+   * ContentsArea variant. Figma `type` 와 1:1. 기본 "main".
+   * "mainDisabled" = 통신요금 상품이 없을 때의 빈 상태(아이콘 + 안내 문구 + 버튼).
+   */
+  type?: "main" | "mainDisabled";
+  /** mainDisabled: 안내 문구. 기본 "이용중인 상품이 없습니다.". */
+  emptyText?: ReactNode;
+  /** 상단 큰 금액 (Bold 24px). type="main" 에서 필수. */
+  totalAmount?: ReactNode;
   /** 큰 금액 단위 (기본 "원"). */
   totalUnit?: ReactNode;
   /** 큰 금액 chevron-right 클릭 핸들러. */
@@ -39,6 +46,8 @@ function cn(...classes: (string | false | null | undefined)[]) {
 }
 
 export function Main({
+  type = "main",
+  emptyText = "이용중인 상품이 없습니다.",
   totalAmount,
   totalUnit = "원",
   onTotalClick,
@@ -48,6 +57,35 @@ export function Main({
   className,
   ...props
 }: MainProps) {
+  if (type === "mainDisabled") {
+    // 통신요금 상품 없음 — 빈 상태 placeholder + (선택)버튼 영역.
+    return (
+      <div
+        className={cn("flex w-[280px] flex-col items-start gap-3", className)}
+        {...props}
+      >
+        <div className="flex w-full flex-col items-center justify-center gap-3 py-2">
+          {/* ic/fill/delete — 채움 원+X, fill-disabled-02 톤 */}
+          <DeleteFill
+            size="xlarge"
+            className="text-[var(--fill-disabled-02)]"
+          />
+          <p className="label-small-medium text-center text-text-primary">
+            {emptyText}
+          </p>
+        </div>
+        {buttonArea && (
+          <ButtonArea
+            primaryLabel={buttonArea.primaryLabel}
+            secondaryLabel={buttonArea.secondaryLabel}
+            onPrimaryClick={buttonArea.onPrimaryClick}
+            onSecondaryClick={buttonArea.onSecondaryClick}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn("flex w-[280px] flex-col items-start gap-2", className)}

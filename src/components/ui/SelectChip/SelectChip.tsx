@@ -4,7 +4,7 @@ export interface SelectChipProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   active?: boolean;
   /**
-   * 텍스트 굵기. 기본 "semibold"(label3-small-semibold, SelectChip 단독 스펙).
+   * 텍스트 굵기. 기본 "semibold"(label-small-semibold, SelectChip 단독 스펙).
    * ContentsArea/chipGroup variant 등 Medium 표기가 필요한 곳은 "medium" 사용.
    */
   weight?: "semibold" | "medium";
@@ -18,8 +18,8 @@ const BASE =
   "inline-flex gap-1 items-center justify-center max-w-[196px] min-h-8 min-w-14 px-3 py-1.5 rounded-[var(--radius-circle)] cursor-pointer disabled:cursor-not-allowed";
 
 const WEIGHT = {
-  semibold: "label3-small-semibold",
-  medium: "label3-small",
+  semibold: "label-small-semibold",
+  medium: "label-small-medium",
 } as const;
 
 const INACTIVE_DEFAULT =

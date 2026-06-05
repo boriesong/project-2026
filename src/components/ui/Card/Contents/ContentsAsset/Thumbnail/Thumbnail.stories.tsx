@@ -68,7 +68,7 @@ export const InContext: Story = {
       <div className="flex items-center gap-3">
         <Thumbnail alt="안심QR" />
         <div className="flex flex-col gap-[2px]">
-          <p className="label3-small text-text-tertiary-01">안심QR</p>
+          <p className="label-small-medium text-text-tertiary-01">안심QR</p>
           <p className="text-sm font-bold leading-[1.58] text-text-primary">
             큐싱 사기, 안심QR로 예방하세요
           </p>

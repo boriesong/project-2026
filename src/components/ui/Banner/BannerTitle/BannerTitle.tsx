@@ -22,15 +22,15 @@ const CONTAINER: Record<BannerTitleSize, string> = {
 };
 
 const TITLE_TYPO: Record<BannerTitleSize, string> = {
-  sm: "body3-small-bold",
-  md: "body1-large",
-  lg: "title2-medium",
+  sm: "body-small-bold",
+  md: "body-large-bold",
+  lg: "title-medium-bold",
 };
 
 // description 은 md 에서는 렌더 안 함 → md 키는 사용 안 됨.
 const DESCRIPTION_TYPO: Record<Exclude<BannerTitleSize, "md">, string> = {
-  sm: "label4-xsmall",
-  lg: "label3-small",
+  sm: "label-xsmall-medium",
+  lg: "label-small-medium",
 };
 
 function cn(...classes: (string | false | null | undefined)[]) {

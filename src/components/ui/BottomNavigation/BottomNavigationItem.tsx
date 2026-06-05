@@ -20,9 +20,9 @@ function cn(...classes: (string | false | null | undefined)[]) {
 
 // w-[72px]: Figma 원본 고정 아이템 너비. h-14=56(min-height 56). gap-0.5=2(--space-2), px-1=4(--space-4), py-2=8(--space-8).
 const BASE =
-  "inline-flex h-14 min-h-14 w-[72px] flex-col items-center justify-center gap-0.5 px-1 py-2 label4-xsmall cursor-pointer disabled:cursor-not-allowed";
+  "inline-flex h-14 min-h-14 w-[72px] flex-col items-center justify-center gap-0.5 px-1 py-2 label-xsmall-medium cursor-pointer disabled:cursor-not-allowed";
 
-// label4-xsmall 유틸은 weight 500(medium)이지만 BottomNavigation 디자인은
+// label-xsmall-medium 유틸은 weight 500(medium)이지만 BottomNavigation 디자인은
 // Default/Disabled 600(semibold)·Selected 700(bold) → 토큰 값으로 weight만 override(`!`로 유틸 우선).
 const STATE_CLASSES: Record<BottomNavigationItemState, string> = {
   default: "text-text-tertiary-04 font-[var(--font-weight-semibold)]!",

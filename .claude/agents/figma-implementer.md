@@ -1,7 +1,7 @@
 ---
 name: figma-implementer
 description: "Figma 디자인을 코드로 구현하는 전문 에이전트. Figma URL이 언급되거나, 'Figma 구현', '디자인 구현', 'implement design', 'implement figma' 같은 요청 시 자동 위임. Figma MCP 응답이 컨텍스트를 많이 차지하므로 반드시 이 서브에이전트에서 처리할 것."
-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__figma__get_variable_defs, mcp__figma__get_metadata, mcp__figma__get_design_context, mcp__figma__get_screenshot
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__claude_ai_Figma__get_variable_defs, mcp__claude_ai_Figma__get_metadata, mcp__claude_ai_Figma__get_design_context, mcp__claude_ai_Figma__get_screenshot
 model: inherit
 memory: project
 ---

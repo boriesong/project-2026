@@ -9,10 +9,6 @@ figma.connect(
     props: {
       label: figma.string("Label"),
     },
-    example: (props) => (
-      <TextButton trailingIcon="chevron-right" size="xsmall">
-        {props.label}
-      </TextButton>
-    ),
+    example: (props) => <TextButton>{props.label}</TextButton>,
   }
 );

@@ -15,7 +15,7 @@ const meta: Meta<typeof BannerTitle> = {
     docs: {
       description: {
         component:
-          "Figma `BannerTitle` 마스터 1:1 구현. 3 size 각각 타이포·치수가 다름:\n\n- **lg** 320×95 · title2-medium + label3-small description\n- **md** 280×~65 · body1-large title only (description 무시)\n- **sm** 128×67 · body3-small-bold + label4-xsmall description (center)\n\n`title` 은 ReactNode. 2줄은 Figma 원본대로 `<p>` 2개로 분리 (`<><p>line1</p><p>line2</p></>`). 컨테이너에 `overflow-hidden` 적용.",
+          "Figma `BannerTitle` 마스터 1:1 구현. 3 size 각각 타이포·치수가 다름:\n\n- **lg** 320×95 · title-medium-bold + label-small-medium description\n- **md** 280×~65 · body-large-bold title only (description 무시)\n- **sm** 128×67 · body-small-bold + label-xsmall-medium description (center)\n\n`title` 은 ReactNode. 2줄은 Figma 원본대로 `<p>` 2개로 분리 (`<><p>line1</p><p>line2</p></>`). 컨테이너에 `overflow-hidden` 적용.",
       },
     },
   },

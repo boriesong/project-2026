@@ -59,7 +59,7 @@ export function ListItem({
           />
           <div className="flex min-w-0 flex-col items-start gap-[2px]">
             {label != null && (
-              <p className="label3-small whitespace-nowrap text-text-tertiary-01">
+              <p className="label-small-medium whitespace-nowrap text-text-tertiary-01">
                 {label}
               </p>
             )}
