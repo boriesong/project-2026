@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ColorSwatch, ShadowSwatch } from "./_swatch";
+import { ColorSwatch } from "./_swatch";
 
 const FIGMA_URL =
   "https://www.figma.com/design/4KU6pBQi5NMtAsciEC6xCp/-KT-%EC%8B%A4%EC%8A%B5%EC%9A%A9--%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C?node-id=1244-89222";
@@ -204,44 +204,11 @@ export const Semantic: Story = {
         title="Border · Special"
         names={["border-inverse", "border-feedback-critical"]}
       />
+      <Section
+        title="Chip (component-level)"
+        names={["chip-fill-inactive-default", "chip-fill-inactive-pressed"]}
+      />
       <Section title="Brand entrypoint" names={["primary-primary"]} />
-    </div>
-  ),
-};
-
-export const Elevation: Story = {
-  render: () => (
-    <div className="bg-background-default p-6 font-sans space-y-8">
-      <section>
-        <h3 className="text-lg font-medium text-text-primary mb-3">
-          Elevation level (surface)
-        </h3>
-        <div className={GRID}>
-          {[
-            "elevation-level-0",
-            "elevation-level-1",
-            "elevation-level-2",
-            "elevation-level-3",
-            "elevation-level-4",
-          ].map((n) => (
-            <ColorSwatch key={n} name={n} />
-          ))}
-        </div>
-      </section>
-      <section>
-        <h3 className="text-lg font-medium text-text-primary mb-3">
-          Elevation shadow (composite)
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-4 bg-elevation-level-2 rounded-[var(--radius-8)]">
-          {[
-            "elevation-shadow-1",
-            "elevation-shadow-2",
-            "elevation-shadow-3",
-          ].map((n) => (
-            <ShadowSwatch key={n} name={n} />
-          ))}
-        </div>
-      </section>
     </div>
   ),
 };

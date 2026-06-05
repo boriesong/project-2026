@@ -22,7 +22,7 @@ export default meta;
 
 type Story = StoryObj;
 
-const SIZES = [10, 12, 13, 14, 15, 16, 18, 20, 24, 40];
+const SIZES = [10, 12, 13, 14, 15, 16, 17, 18, 20, 24, 40];
 const WEIGHTS = [
   {
     name: "font-weight-regular",
@@ -31,6 +31,10 @@ const WEIGHTS = [
   {
     name: "font-weight-medium",
     label: "Medium 500 · 다람쥐 헌 쳇바퀴에 타고파",
+  },
+  {
+    name: "font-weight-semibold",
+    label: "SemiBold 600 · 다람쥐 헌 쳇바퀴에 타고파",
   },
   { name: "font-weight-bold", label: "Bold 700 · 다람쥐 헌 쳇바퀴에 타고파" },
 ];
