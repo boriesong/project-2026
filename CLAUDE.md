@@ -57,7 +57,6 @@
 - 토큰 동기화/비교 요청 → `@agent-token-checker`에 위임
 - 디자인 감사/토큰 검증 요청 → `@agent-design-reviewer`에 위임
 - QA 리포트/전체 검사/릴리즈 전 검사 → `@agent-qa-reporter`에 위임
-- 테스트 생성/보강(`.test.tsx`) 요청 → `@agent-test-writer`에 위임
 - Figma MCP 호출은 반드시 서브에이전트에서 실행할 것 (컨텍스트 보호)
 
 ## 빌드 및 테스트 명령어
