@@ -1,13 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Home } from "./pages/Home";
-import { HomeVariation } from "./pages/HomeVariation";
 
 export function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/home" element={<Home />} />
-      <Route path="/home-variation" element={<HomeVariation />} />
     </Routes>
   );
 }
