@@ -101,6 +101,16 @@
 }
 
 /* ─────────────────────────────────────────────────────────────
+ * Base — composite 유틸리티를 쓰지 않는 요소도 Pretendard 로 렌더되도록
+ * body 기본 font-family 를 토큰(--font-sans → --font-family-pretendard)으로 고정.
+ * ───────────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
  * Composite typography utilities (Tailwind v4 @utility)
  * Figma 합성 토큰을 5축(family/size/weight/line-height/letter-spacing)
  * 단위 클래스로 노출. Tailwind 의 모든 variant(`hover:`, `md:`, …) 동작.
